@@ -88,7 +88,23 @@ sys_pause(void)
   release(&tickslock);
   return 0;
 }
+uint64
+sys_setpriority(void)
+{
+  int priority;
+  struct proc *p = myproc();
 
+  argint(0, &priority);
+
+  if (priority < 0 || priority > 10)
+    return -1;
+
+  acquire(&p->lock);
+  p->priority = priority;
+  release(&p->lock);
+
+  return 0;
+}
 uint64
 sys_kill(void)
 {
@@ -97,9 +113,6 @@ sys_kill(void)
   argint(0, &pid);
   return kkill(pid);
 }
-
-// return how many clock tick interrupts have occurred
-// since start.
 uint64
 sys_uptime(void)
 {
@@ -108,5 +121,6 @@ sys_uptime(void)
   acquire(&tickslock);
   xticks = ticks;
   release(&tickslock);
+
   return xticks;
 }
