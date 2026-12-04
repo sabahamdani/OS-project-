@@ -142,6 +142,7 @@ $U/_cat\
 	$U/_rm\
 	$U/_sh\
 	$U/_stressfs\
+        $U/_scheduletest\
 	$U/_usertests\
 	$U/_grind\
 	$U/_wc\
