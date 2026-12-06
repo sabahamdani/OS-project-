@@ -434,26 +434,33 @@ scheduler(void)
   struct cpu *c = mycpu();
 
   c->proc = 0;
+  c->last_proc_idx = NPROC - 1;
 
   for (;;) {
     intr_on();
     intr_off();
 
-    struct proc *best = 0;
-    int highest_priority = -1;
+   struct proc *best = 0;
+int highest_priority = -1;
+int best_idx = -1;
+int start = (c->last_proc_idx + 1) % NPROC;
 
-    // Find the highest-priority runnable process.
-    for (p = proc; p < &proc[NPROC]; p++) {
-      acquire(&p->lock);
+// Find the highest-priority runnable process.
+for (int i = 0; i < NPROC; i++) {
+  int idx = (start + i) % NPROC;
+  p = &proc[idx];
 
-      if (p->state == RUNNABLE &&
-          p->priority > highest_priority) {
-        highest_priority = p->priority;
-        best = p;
-      }
+  acquire(&p->lock);
 
-      release(&p->lock);
-    }
+  if (p->state == RUNNABLE &&
+      p->priority > highest_priority) {
+    highest_priority = p->priority;
+    best = p;
+    best_idx = idx;
+  }
+
+  release(&p->lock);
+}
 
     // Run the selected process.
     if (best == 0) {
@@ -467,8 +474,9 @@ scheduler(void)
       release(&best->lock);
       continue;
     }
-
+    c->last_proc_idx = best_idx;
     best->state = RUNNING;
+
     c->proc = best;
 
     swtch(&c->context, &best->context);
