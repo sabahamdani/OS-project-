@@ -124,6 +124,8 @@ allocproc(void)
 found:
   p->pid = allocpid();
   p->priority = 5;
+  p->waiting_time = 0;
+  p->aging_priority = 0;
   p->state = USED;
 
   // Allocate a trapframe page.
@@ -164,6 +166,9 @@ freeproc(struct proc *p)
   p->pagetable = 0;
   p->sz = 0;
   p->pid = 0;
+  p->priority = 5;
+  p->waiting_time = 0;
+  p->aging_priority = 0;
   p->name[0] = 0;
   p->chan = 0;
   p->killed = 0;
@@ -444,8 +449,23 @@ scheduler(void)
 int highest_priority = -1;
 int best_idx = -1;
 int start = (c->last_proc_idx + 1) % NPROC;
+// Increase priority of waiting processes.
+for (p = proc; p < &proc[NPROC]; p++) {
+  acquire(&p->lock);
 
+  if (p->state == RUNNABLE) {
+    p->aging_priority++;
+
+    if (p->aging_priority >= 100 && p->priority < 10) {
+      p->priority++;
+      p->aging_priority = 0;
+    }
+  }
+
+  release(&p->lock);
+}
 // Find the highest-priority runnable process.
+
 for (int i = 0; i < NPROC; i++) {
   int idx = (start + i) % NPROC;
   p = &proc[idx];
@@ -475,6 +495,7 @@ for (int i = 0; i < NPROC; i++) {
       continue;
     }
     c->last_proc_idx = best_idx;
+    best->waiting_time = 0;
     best->state = RUNNING;
 
     c->proc = best;

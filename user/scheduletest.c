@@ -23,9 +23,10 @@ main(void)
     printf("High priority process finished\n");
   } else {
     setpriority(1);
+    printf("Low priority process is waiting for aging\n");
     printf("Low priority process started\n");
 
-    for (volatile int i = 0; i < 10000000; i++) {
+    for (volatile int i = 0; i < 50000000; i++) {
     }
 
     wait(0);
