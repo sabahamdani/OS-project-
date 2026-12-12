@@ -142,7 +142,7 @@ $U/_cat\
 	$U/_rm\
 	$U/_sh\
 	$U/_stressfs\
-        $U/_scheduletest\
+   $U/_scheduletest\
 	$U/_usertests\
 	$U/_grind\
 	$U/_wc\
@@ -152,6 +152,11 @@ $U/_cat\
 	$U/_dorphan\
 	$U/_sync\
 	$U/_prioritytest\
+    $U/_rrtest\
+    $U/_agingtest\
+	$U/_alltest\
+	
+
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
