@@ -159,6 +159,10 @@ $U/_cat\
 	$U/_outputtest\
 	$U/_devicetest\
 	$U/_iotest\
+	$U/_userinfotest\
+	$U/_processtest\
+	$U/_statustest\
+	$U/_usertest\
 
 
 fs.img: mkfs/mkfs README $(UPROGS)
