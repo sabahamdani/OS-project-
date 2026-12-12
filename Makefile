@@ -155,7 +155,10 @@ $U/_cat\
     $U/_rrtest\
     $U/_agingtest\
 	$U/_alltest\
-	
+	$U/_inputtest\
+	$U/_outputtest\
+	$U/_devicetest\
+	$U/_iotest\
 
 
 fs.img: mkfs/mkfs README $(UPROGS)
